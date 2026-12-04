@@ -8,71 +8,51 @@ import TextAnswer from "./components/TextAnswer.jsx";
 import AdminQuestionForm from "./components/AdminQuestionForm.jsx";
 import questions from "./data/questions.js";
 
+// App pasa a tener cuerpo para poder declarar su manejador (HANDLERCLEARANSWERS)antes del return.
+const App = () => {
+  const handleClearAnswers = () => {
+    console.log("Se pidió borrar las respuestas");
+  };
 
-const App = () => (
-  <>
-    <Header />
+  return (
+    <>
+      <Header />
 
-    <main>
-      <Panel id="register" title="Registro">
-        <RegisterForm />
-      </Panel>
+      <main>
+        <Panel id="register" title="Registro">
+          <RegisterForm />
+        </Panel>
 
-      <Panel id="survey" title="Preguntas">
-        <QuestionCard
-          question={questions[0]}
-          number={1}
-          total={questions.length}
-        >
-          <ChoiceOption
-            questionId={questions[0].id}
-            option={questions[0].options[0]}
-          />
-          <ChoiceOption
-            questionId={questions[0].id}
-            option={questions[0].options[1]}
-          />
-          <ChoiceOption
-            questionId={questions[0].id}
-            option={questions[0].options[2]}
-          />
-        </QuestionCard>
+        <Panel id="survey" title="Preguntas">
+          <QuestionCard question={questions[0]} number={1} total={questions.length}>
+            <ChoiceOption questionId={questions[0].id} option={questions[0].options[0]}/>
+            <ChoiceOption questionId={questions[0].id} option={questions[0].options[1]}/>
+            <ChoiceOption questionId={questions[0].id} option={questions[0].options[2]}/>
+          </QuestionCard>
 
-        <QuestionCard
-          question={questions[1]}
-          number={2}
-          total={questions.length}
-        >
-          <ChoiceOption
-            questionId={questions[1].id}
-            option={questions[1].options[0]}
-          />
-          <ChoiceOption
-            questionId={questions[1].id}
-            option={questions[1].options[1]}
-          />
-          <ChoiceOption
-            questionId={questions[1].id}
-            option={questions[1].options[2]}
-          />
-        </QuestionCard>
+          <QuestionCard question={questions[1]} number={2} total={questions.length}>
+            <ChoiceOption questionId={questions[1].id} option={questions[1].options[0]}/>
+            <ChoiceOption questionId={questions[1].id}option={questions[1].options[1]}/>
+            <ChoiceOption questionId={questions[1].id} option={questions[1].options[2]}/>
+          </QuestionCard>
 
-        <QuestionCard
-          question={questions[2]}
-          number={3}
-          total={questions.length}
-        >
-          <TextAnswer questionId={questions[2].id} />
-        </QuestionCard>
-      </Panel>
+          <QuestionCard question={questions[2]} number={3} total={questions.length}>
+            <TextAnswer questionId={questions[2].id} />
+          </QuestionCard>
 
-      <Panel id="admin" title="Administración">
-        <AdminQuestionForm />
-      </Panel>
-    </main>
+          <button type="button" onClick={handleClearAnswers}>
+            Borrar mis respuestas
+          </button>
+        </Panel>
 
-    <Footer />
-  </>
-);
+        <Panel id="admin" title="Administración">
+          <AdminQuestionForm />
+        </Panel>
+      </main>
+
+      <Footer />
+    </>
+  );
+};
 
 export default App;
