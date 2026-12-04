@@ -1,6 +1,7 @@
-const TextAnswer=({ questionId }) => {
+const TextAnswer=({ questionId, onAnswer }) => {
   const handleChange=(event) => {
-    console.log(`Pregunta ${questionId}: ${event.target.value}`);
+    // Ya no solo imprime: avisa a quien guarda las respuestas.
+    onAnswer(questionId, event.target.value);
   };
 
   return (

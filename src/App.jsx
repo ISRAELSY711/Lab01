@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import Panel from "./components/Panel.jsx";
@@ -10,37 +11,46 @@ import questions from "./data/questions.js";
 
 // App pasa a tener cuerpo para poder declarar su manejador (HANDLERCLEARANSWERS)antes del return.
 const App = () => {
+  // Estado de las respuestas: un objeto con pares pregunta:respuesta.
+  const [answers, setAnswers] = useState({});
+  const answered = Object.values(answers).filter((value) => value.trim() !== "").length;
+
+  const handleAnswer = (questionId, value) => {
+    setAnswers({ ...answers, [questionId]: value });
+  };
+
   const handleClearAnswers = () => {
-    console.log("Se pidió borrar las respuestas");
+    setAnswers({});
   };
 
   return (
     <>
-      <Header />
+      <Header answered={answered} total={questions.length} />
 
       <main>
         <Panel id="register" title="Registro">
           <RegisterForm />
         </Panel>
 
+        // Panel de preguntas: cada pregunta es un QuestionCard con sus opciones. con el manejador handleAnswer que actualiza el estado de las respuestas.
         <Panel id="survey" title="Preguntas">
           <QuestionCard question={questions[0]} number={1} total={questions.length}>
-            <ChoiceOption questionId={questions[0].id} option={questions[0].options[0]}/>
-            <ChoiceOption questionId={questions[0].id} option={questions[0].options[1]}/>
-            <ChoiceOption questionId={questions[0].id} option={questions[0].options[2]}/>
+            <ChoiceOption questionId={questions[0].id} option={questions[0].options[0]} onAnswer={handleAnswer}/>
+            <ChoiceOption questionId={questions[0].id} option={questions[0].options[1]} onAnswer={handleAnswer}/>
+            <ChoiceOption questionId={questions[0].id} option={questions[0].options[2]} onAnswer={handleAnswer}/>
           </QuestionCard>
 
           <QuestionCard question={questions[1]} number={2} total={questions.length}>
-            <ChoiceOption questionId={questions[1].id} option={questions[1].options[0]}/>
-            <ChoiceOption questionId={questions[1].id}option={questions[1].options[1]}/>
-            <ChoiceOption questionId={questions[1].id} option={questions[1].options[2]}/>
+            <ChoiceOption questionId={questions[1].id} option={questions[1].options[0]} onAnswer={handleAnswer}/>
+            <ChoiceOption questionId={questions[1].id} option={questions[1].options[1]} onAnswer={handleAnswer}/>
+            <ChoiceOption questionId={questions[1].id} option={questions[1].options[2]} onAnswer={handleAnswer}/>
           </QuestionCard>
 
           <QuestionCard question={questions[2]} number={3} total={questions.length}>
-            <TextAnswer questionId={questions[2].id} />
+            <TextAnswer questionId={questions[2].id} onAnswer={handleAnswer}/>
           </QuestionCard>
 
-          <button type="button" onClick={handleClearAnswers}>
+          <button type="button" onClick={handleClearAnswers} disabled={answered === 0}>
             Borrar mis respuestas
           </button>
         </Panel>

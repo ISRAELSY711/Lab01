@@ -1,6 +1,7 @@
-const ChoiceOption=({ questionId, option }) => {
+const ChoiceOption=({ questionId, option, onAnswer }) => {
+  // Ya no solo imprime: avisa a quien guarda las respuestas.
   const handleChange = (event) => {
-    console.log(`Pregunta ${questionId}: ${event.target.value}`);
+    onAnswer(questionId, event.target.value);
   };
 
   return (
